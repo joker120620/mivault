@@ -301,10 +301,12 @@ document.addEventListener("contextmenu", function (e) {
 
 //funcion para cargar una busqueda de archivos en el dashboard
 capturarItem("btnSearchDashboard").addEventListener("click", async () => {
-  mostrarSeccion("sectionSearchDashboard");
-  console.log("busqueda dashboard");
   let pageSearch = 1; // Reiniciar la página de búsqueda al iniciar una nueva búsqueda
   const inputSearch = capturarItem("inputSearchDashboard");
-  const query = inputSearch.value.trim();   
-  renderSearch(query , pageSearch);
+  if (inputSearch != null && inputSearch.value.trim() != "") {
+    mostrarSeccion("sectionSearchDashboard");
+    console.log("busqueda dashboard");
+    const query = inputSearch.value.trim();   
+    renderSearch(query , pageSearch);
+  }
 });

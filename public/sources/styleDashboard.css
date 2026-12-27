@@ -345,14 +345,14 @@ nav {
 .container-content-dashboard {
     grid-column: span 7;
     padding: 1rem;
-    margin-top: 80px;
+    margin-top: 8rem;
     margin-left: 250px;
 }
 
 .header-dashboard-files {
     display: flex;
     flex-direction: column;
-    padding: 10px 40px;
+    padding: 0px 40px;
     animation: slideDown 0.5s ease;
 }
 
@@ -362,6 +362,13 @@ nav {
     gap: 20px;
     padding: 20px;
     grid-auto-flow: dense;
+}
+#contentSearch{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+    min-height: 100vh;
 }
 
 .separate-seccion-home {
@@ -406,7 +413,7 @@ nav {
     box-sizing: border-box;
     height: auto;
     min-height: min-content;
-    gap: 8px;
+    gap: 0px;
     transition: transform 0.2s ease;
     animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
 }
@@ -482,15 +489,20 @@ nav {
 }
 
 .card-file-empty {
+    display: flex;
+    flex-direction: column;
     justify-content: center;
     justify-items: center;
     align-items: center;
-    width: 100%;
+    width: 150vh;
+    border:solid 2px black;
+    margin: 0 auto;
 }
 
 .card-file-empty img {
     width: 150px;
-    margin-left: 43%;
+    justify-content: center;
+    align-items: center;
 }
 
 .checkbox-delete-file[type="checkbox"] {
@@ -641,8 +653,9 @@ nav {
 /* Modal grande para visualizar fotos y videos */
 .modalCardContent {
     background-color: var(--fondo-pagina);
-    padding: 20px; 
-    width: 90%; 
+    width: fit-content; 
+    height: fit-content;
+    padding: 20px;
     max-width: 1000px; 
     max-height: 95vh;
     overflow-y: auto;
@@ -653,6 +666,15 @@ nav {
     transform: translate(-50%, -50%);
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
     animation: modalPop 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+#modalCardContent{
+    width: fit-content;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    padding: 20px;
 }
 
 /* Botón de cerrar moderno e interactivo */
@@ -741,7 +763,8 @@ nav {
     z-index: 0;
 }
 
-.container-img-modal img {
+.container-img-modal img,
+.container-img-modal video{
     position: relative;
     z-index: 1;
     width: 100%;
@@ -1040,8 +1063,7 @@ nav {
     }
 
     .card-file-empty {
-        justify-content: center;
-    }
+        justify-content: center;    }
 
     .card-file-dashboard img,
     .card-file-dashboard video,
@@ -1147,50 +1169,62 @@ nav {
         padding: 0;
         grid-column: span 6;
     }
-
-    .content-home {
-        display: flex;
-        justify-content: center;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 15px;
-        padding: 15px;
-    }
-
-    .content-Fotos-dashboard {
-        display: flex;
-        justify-content: center;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 15px;
-        padding: 15px;
-    }
-
     .header-dashboard-files {
         padding: 10px 20px;
         gap: 0;
     }
 
-    .card-file-dashboard {
-        width: 140px;
-        margin: 0;
-        font-size: 12px;
-        border: solid 2px var(--morado-fondo);
-        overflow: hidden;
+     #contentSearch,
+    .content-videos-dashboard ,
+    .content-Fotos-dashboard,
+    .content-home {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas en móvil: más grandes y limpias */
+    gap: 8px; /* Separación cómoda entre tarjetas */
+    padding: 8px; /* Margen exterior en pantalla móvil */
+    width: 100%;
+    max-width: 480px; /* Ajuste para vista móvil */
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.card-file-dashboard {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 6px; /* Espacio interior para el marco morado y textos */
+    font-size: 12px;
+    border: solid 2px var(--morado-fondo);
+    border-radius: 10px;
+    overflow: hidden;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* Espacio limpio entre nombre, imagen y descripción */
+}
+
+.card-file-dashboard img,
+.card-file-dashboard video {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3; /* Tamaño grande y equilibrado para 2 columnas en móvil */
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 0;
+    display: block;
+}
+    .card-file-empty img{
+        width: 120px;
+        height: 120px;
+        justify-content: center;
+        align-items: center;
+    }
+    .card-file-empty {
+        justify-content: center;
+        width: 100%;
     }
 
-    .card-file-dashboard img,
-    .card-file-dashboard video,
-    .card-file-empty img {
-        width: 100%;
-        max-width: 100%;
-        height: auto;
-        aspect-ratio: 16 / 9;
-        object-fit: cover;
-        border-radius: 8px;
-        margin: 0 0 10px 0; /* Elimina márgenes laterales extraños y solo deja espacio abajo */
-        display: block; /* Evita espacios fantasma debajo del video */
-    }
 
     .info-file-dashboard {
         font-size: 8px;
@@ -1199,6 +1233,50 @@ nav {
     .date-file-dashboard {
         display: none;
     }
+    .modalCardContent {
+        width: calc(100vw - 24px); /* Deja 12px de margen a cada lado para verse superpuesta */
+        min-width: 0;
+        max-width: calc(100vw - 24px);
+        max-height: 88dvh; /* Deja aire arriba y abajo como ventana flotante */
+        padding: 14px 0px 10px 0px;
+        border-radius: 14px;
+        font-size: 13px;
+    }
+    #modalCardContent {
+        width: calc(100vw - 24px); /* Deja 12px de margen a cada lado para verse superpuesta */
+        min-width: 0;
+        max-width: calc(100vw - 24px);
+        max-height: 88dvh; /* Deja aire arriba y abajo como ventana flotante */
+        padding: 14px ;
+        border-radius: 14px;
+        font-size: 13px;
+    }
+
+    .modalCardContent h1,
+    .modalCardContent h2,
+    .modalCardContent h3,
+    .modalCardContent .titulo,
+    .modalCardContent .title {
+        font-size: 15px;
+        line-height: 1.3;
+        margin: 0 0 6px 0;
+    }
+
+    .modalCardContent p,
+    .modalCardContent span,
+    .modalCardContent .descripcion {
+        font-size: 12.5px;
+        line-height: 1.4;
+    }
+
+    .modalCardContent img,
+    .modalCardContent video {
+        max-width: 100%;
+        max-height: 55dvh; /* Se adapta a 16:9 o 9:16 dejando espacio al título y texto */
+        object-fit: contain;
+        border-radius: 8px;
+    }
+
 
     .loader {
         position: relative;
