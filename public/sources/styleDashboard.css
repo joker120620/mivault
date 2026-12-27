@@ -43,16 +43,18 @@ body {
     margin: 0;
     font-family: 'Poppins', sans-serif;
     background: var(--fondo-pagina);
-    display: grid;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100dvh;
     color: var(--morado-oscuro);
-    zoom: 1;
     width: 100%;
+    overflow-x: hidden;
 }
 
 main {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
 img {
@@ -69,13 +71,14 @@ label {
 }
 
 input {
-    width: 95%;
-    padding: 12px 0px 12px 14px;
+    width: 100%;
+    padding: 12px 14px;
     border-radius: 10px;
     border: 2px solid rgb(221, 221, 221);
     outline: none;
     transition: 0.25s;
     background: var(--morado-fondo);
+    font-family: inherit;
     -webkit-animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
     animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
 }
@@ -191,23 +194,41 @@ li a {
    ========================================================================== */
 nav {
     background-color: var(--fondo-pagina);
-    padding: 1rem 2rem;
-    padding-left: 60px;
+    padding: 0 28px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 200px;
-    box-shadow: 0 4px 6px var(--sombra);
+    gap: 24px;
+    box-shadow: 0 4px 12px var(--sombra);
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 10vh;
-    z-index: 3;
+    height: 72px;
+    z-index: 100;
+}
+
+.title-dashboard h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    white-space: nowrap;
 }
 
 .container-nav {
-    display: contents;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 24px;
+    min-width: 0;
+}
+
+.container-nav-left {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 12px;
+    min-width: 0;
 }
 
 .container-nav-left-left {
@@ -220,32 +241,38 @@ nav {
 
 .container-info-user-nav {
     display: flex;
-    gap: 20px;
-    justify-content: center;
+    gap: 14px;
+    justify-content: flex-end;
     align-items: center;
+    flex-shrink: 0;
     -webkit-animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
     animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
 }
 
 .info-user-nav {
-    font-size: 12px;
+    font-size: 13px;
+    margin: 0;
+    white-space: nowrap;
 }
 
 .info-user-nav img {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
     border: solid 2px var(--morado-oscuro);
+    display: block;
+    object-fit: cover;
 }
 
 .input-busqueda {
-    padding: 10px 0px 10px 10px;
+    padding: 10px 16px;
     border-radius: 20px;
     border: 2px solid var(--morado-claro);
     outline: none;
     transition: 0.25s;
     height: fit-content;
-    width: 300px;
+    width: 100%;
+    max-width: 420px;
     background: var(--morado-fondo);
 }
 
@@ -262,10 +289,20 @@ nav {
     border: none;
     cursor: pointer;
     width: fit-content;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+}
+
+.btn-perfil-nav:hover {
+    transform: scale(1.06);
 }
 
 .btn-perfil-nav svg {
-    width: 35px;
+    width: 32px;
+    height: 32px;
     border: none;
 }
 
@@ -277,18 +314,19 @@ nav {
    Menú Lateral (Sidebar)
    ========================================================================== */
 .container-menu-options {
-    grid-column: span 1;
     background: var(--blanco);
-    /* Sombra más sutil, extendida y elegante */
-    box-shadow: 4px 0px 15px rgba(0, 0, 0, 0.03); 
+    box-shadow: 4px 0px 15px rgba(0, 0, 0, 0.03);
     border-right: 1px solid var(--morado-claro);
-    height: 100vh;
-    padding-top: 30px; /* Más aire en la parte superior */
-    width: 250px; /* Ancho fijo exacto para que cuadre con tu contenido */
+    height: calc(100vh - 72px);
+    height: calc(100dvh - 72px);
+    padding-top: 24px;
+    padding-bottom: 24px;
+    width: 240px;
     position: fixed;
-    top: 10vh; /* Ajustado justo debajo de tu nav superior */
+    top: 72px;
     left: 0;
-    z-index: 2;
+    z-index: 90;
+    overflow-y: auto;
 }
 
 .menu-options-navegation {
@@ -343,32 +381,35 @@ nav {
    Contenido del Dashboard (Estructura Principal)
    ========================================================================== */
 .container-content-dashboard {
-    grid-column: span 7;
-    padding: 1rem;
-    margin-top: 8rem;
-    margin-left: 250px;
+    padding: 24px 32px;
+    margin-top: 72px;
+    margin-left: 240px;
+    width: calc(100% - 240px);
+    min-height: calc(100vh - 72px);
+    box-sizing: border-box;
 }
 
 .header-dashboard-files {
     display: flex;
     flex-direction: column;
-    padding: 0px 40px;
+    padding: 0 12px 12px 12px;
     animation: slideDown 0.5s ease;
 }
 
 .content-home {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     gap: 20px;
-    padding: 20px;
+    padding: 12px;
     grid-auto-flow: dense;
 }
-#contentSearch{
+
+#contentSearch {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     gap: 20px;
-    padding: 20px;
-    min-height: 100vh;
+    padding: 12px;
+    min-height: 60vh;
 }
 
 .separate-seccion-home {
@@ -489,13 +530,14 @@ nav {
 }
 
 .card-file-empty {
+    grid-column: 1 / -1;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    justify-items: center;
     align-items: center;
-    width: 150vh;
-    border:solid 2px black;
+    width: 100%;
+    padding: 40px 20px;
+    text-align: center;
     margin: 0 auto;
 }
 
@@ -517,16 +559,24 @@ nav {
    Secciones Especializadas (Fotos y Videos)
    ========================================================================== */
 .header-fotos-dashboard {
-    padding: 40px;
+    padding: 0 12px 16px 12px;
     animation: slideDown .35s ease;
+}
+
+.header-fotos-dashboard h2 {
+    margin: 0 0 6px 0;
+}
+
+.header-fotos-dashboard p {
+    margin: 0;
 }
 
 .content-Fotos-dashboard,
 .content-videos-dashboard {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     gap: 20px;
-    padding: 20px;
+    padding: 12px;
     grid-auto-flow: dense;
 }
 
@@ -534,9 +584,9 @@ nav {
 .content-Videos-dashboard-delete {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
     gap: 20px;
-    padding: 20px;
+    padding: 12px;
     border-top: 3px solid gray;
 }
 
@@ -1042,28 +1092,29 @@ nav {
 
     .container-content-dashboard {
         margin: 0;
-        padding: 0;
-        grid-column: span 6;
-        border: solid 1px; /* Te sugiero quitar este borde si era solo de pruebas */
+        padding: 16px;
         width: 100%;
+        min-height: auto;
     }
 
-    .content-home {
-        display: flex;
-        justify-content: center;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 20px;
-        padding: 20px;
+    .content-home,
+    #contentSearch,
+    .content-Fotos-dashboard,
+    .content-videos-dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 14px;
+        padding: 10px 0;
     }
 
     .card-file-dashboard {
-        width: 150px;
+        width: 100%;
         margin: 0;
     }
 
     .card-file-empty {
-        justify-content: center;    }
+        justify-content: center;
+    }
 
     .card-file-dashboard img,
     .card-file-dashboard video,

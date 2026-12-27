@@ -194,6 +194,10 @@
   --blanco: #ffffff;
 }
 
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: 'Poppins', sans-serif;
@@ -201,7 +205,9 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 20px;
 }
 
 .shake-horizontal {
@@ -220,16 +226,20 @@ body {
   background: rgba(0, 0, 0, .55);
   backdrop-filter: blur(3px);
   animation: fadeIn .3s ease;
+  padding: 16px;
 }
 
 .modal-content {
   background: #fff;
   color: #111;
-  padding: 22px 28px;
+  padding: 24px 28px;
   border-radius: 14px;
-  width: 90%;
-  max-width: 380px;
-  margin: 12% auto;
+  width: min(92vw, 380px);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
   animation: slideDown .35s ease;
   box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
 }
@@ -264,42 +274,38 @@ body {
 
 .card-container {
   position: relative;
-  width: fit-content;
+  width: min(100%, 860px);
   display: flex;
   color: var(--blanco);
-  justify-content: center;
+  justify-content: space-between;
   background: var(--blanco);
   border-radius: 16px;
   box-shadow: 0 8px 30px rgba(109, 40, 217, 0.15);
   -webkit-animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
   animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
-  padding: 20px;
-
+  overflow: hidden;
+  padding: 0;
 }
 
 .svg-slice-container {
   color: var(--blanco);
   border-radius: 16px;
   position: absolute;
-  padding: 20px;
+  padding: 36px 28px;
   justify-content: center;
   text-align: center;
   align-content: center;
   top: 0;
   right: 0;
-  background: url("./sources/assets/backagroundLogin.png") center/cover no-repeat fixed;
-  width: 45%;
-  height: 93%;
-  background-size: cover;
+  background: url("./sources/assets/backagroundLogin.png") center/cover no-repeat;
+  width: 50%;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-
   align-items: center;
   overflow: hidden;
   transition: transform 0.6s ease-in-out;
   z-index: 10000;
-
 }
 
 .message-svg-slice-register {
@@ -325,12 +331,13 @@ body {
   margin-top: 20px;
 }
 
-.card-register {
-  padding: 50px;
-}
-
+.card-register,
 .card-login {
-  padding: 50px 50px;
+  width: 50%;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .btn-container-image-login {
@@ -389,13 +396,15 @@ body {
 }
 
 .input-login {
-  width: 95%;
-  padding: 12px 0px 12px 14px;
+  width: 100%;
+  padding: 12px 14px;
   border-radius: 10px;
   border: 2px solid var(--morado-claro);
   outline: none;
   transition: 0.25s;
   background: var(--morado-fondo);
+  font-family: inherit;
+  font-size: 14px;
 }
 
 .input-login:focus {
@@ -474,11 +483,8 @@ body {
 /* Tablets ≤ 768px */
 @media (max-width: 768px) {
   body {
-    font-size: 12px;
-  }
-  .btn{
-    background-color: var(--morado);
-    color: var(--morado);
+    font-size: 13px;
+    padding: 16px;
   }
 
   .svg-slice-container {
@@ -487,25 +493,36 @@ body {
 
   .card-register {
     display: none;
+    width: 100%;
+    padding: 32px 24px;
     -webkit-animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
     animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
   }
 
   .card-container {
-    width: 90%;
-    max-width: 350px;
+    width: 100%;
+    max-width: 400px;
     border: solid 2px var(--morado-claro);
+    flex-direction: column;
   }
 
   .card-login {
     display: block;
     width: 100%;
+    padding: 32px 24px;
     -webkit-animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
     animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
   }
 
+  .h2-login {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
   .footer {
     display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
     text-align: center;
     justify-content: center;
   }
@@ -513,6 +530,7 @@ body {
   .footer p {
     display: block;
     text-decoration: none;
+    margin: 0;
   }
 
   .footer button {
@@ -521,17 +539,17 @@ body {
     color: var(--morado);
     font-weight: 500;
     cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
   }
-  .btn{
+
+  .btn {
     background-color: var(--morado);
     color: var(--blanco);
   }
-  
 
   .modal-content {
-    width: 200px;
-    top: 600px;
+    width: min(92vw, 340px);
+    padding: 20px 22px;
   }
-
-
 }
