@@ -6,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#6d28d9">
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#6d28d9">
+    <script>
+      (function () {
+        var colores = { morado: "#6d28d9", azul: "#2563eb", verde: "#059669", rosa: "#db2777", naranja: "#ea580c", turquesa: "#0891b2" };
+        var color = colores[localStorage.getItem("mivault_color_tema")] || "#6d28d9";
+        var modo = localStorage.getItem("mivault_modo_tema") || "light";
+        var finalColor = modo === "dark" ? "#1b1826" : color;
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+          m.setAttribute("content", finalColor);
+        });
+      })();
+    </script>
     <link rel="stylesheet" href="styles.css" />
     <title>MyVault</title>
     <link rel="shortcut icon" href="./sources/favicon.png" type="image/x-icon">

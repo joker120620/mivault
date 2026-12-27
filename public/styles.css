@@ -1,187 +1,11 @@
-/* Fuentes elegantes */
+/* ==========================================================================
+   Importación de fuentes (Google Fonts - Poppins)
+   ========================================================================== */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
 
-/**
- * ----------------------------------------
- * animation scale-up-center
- * ----------------------------------------
- */
-@-webkit-keyframes scale-up-center {
-  0% {
-    -webkit-transform: scale(0.5);
-    transform: scale(0.5);
-  }
-
-  100% {
-    -webkit-transform: scale(1);
-    transform: scale(1);
-  }
-}
-
-@keyframes scale-up-center {
-  0% {
-    -webkit-transform: scale(0.5);
-    transform: scale(0.5);
-  }
-
-  100% {
-    -webkit-transform: scale(1);
-    transform: scale(1);
-  }
-}
-
-/* ANIMACIÓN DE ENTRADA (sube y aparece) */
-.animate-enter {
-  animation: enterUp 0.6s ease forwards;
-}
-
-@keyframes enterUp {
-  0% {
-    opacity: 0;
-    transform: translateX(100px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* ANIMACIÓN DE SALIDA (baja y desaparece) */
-.animate-exit {
-  animation: exitDown 0.6s ease forwards;
-}
-
-@keyframes exitDown {
-  0% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-
-  100% {
-    opacity: 0;
-    transform: translateX(10px);
-  }
-}
-
-/**
- * ----------------------------------------
- * animation shake-horizontal
- * ----------------------------------------
- */
-@-webkit-keyframes shake-horizontal {
-
-  0%,
-  100% {
-    -webkit-transform: translateX(0);
-    transform: translateX(0);
-  }
-
-  10%,
-  30%,
-  50%,
-  70% {
-    -webkit-transform: translateX(-10px);
-    transform: translateX(-10px);
-  }
-
-  20%,
-  40%,
-  60% {
-    -webkit-transform: translateX(10px);
-    transform: translateX(10px);
-  }
-
-  80% {
-    -webkit-transform: translateX(8px);
-    transform: translateX(8px);
-  }
-
-  90% {
-    -webkit-transform: translateX(-8px);
-    transform: translateX(-8px);
-  }
-}
-
-@keyframes shake-horizontal {
-
-  0%,
-  100% {
-    -webkit-transform: translateX(0);
-    transform: translateX(0);
-  }
-
-  10%,
-  30%,
-  50%,
-  70% {
-    -webkit-transform: translateX(-10px);
-    transform: translateX(-10px);
-  }
-
-  20%,
-  40%,
-  60% {
-    -webkit-transform: translateX(10px);
-    transform: translateX(10px);
-  }
-
-  80% {
-    -webkit-transform: translateX(8px);
-    transform: translateX(8px);
-  }
-
-  90% {
-    -webkit-transform: translateX(-8px);
-    transform: translateX(-8px);
-  }
-}
-.lds-ring {
-  /* change color here */
-  color: var(--morado)
-}
-.lds-ring,
-.lds-ring div {
-  box-sizing: border-box;
-}
-.lds-ring {
-  display: inline-block;
-  position: relative;
-  width: 20px;
-  height: 20px;
-  justify-items: center;
-  justify-items: center;
-}
-.lds-ring div {
-  box-sizing: border-box;
-  display: block;
-  position: absolute;
-  width: 25px;
-  height: 25px;
-  margin: 0px;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-  border-color: currentColor transparent transparent transparent;
-}
-.lds-ring div:nth-child(1) {
-  animation-delay: -0.45s;
-}
-.lds-ring div:nth-child(2) {
-  animation-delay: -0.3s;
-}
-.lds-ring div:nth-child(3) {
-  animation-delay: -0.15s;
-}
-@keyframes lds-ring {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
+/* ==========================================================================
+   Variables de tema (se sobrescriben desde themeManager.js)
+   ========================================================================== */
 :root {
   --morado-oscuro: #3b0764;
   --morado: #6d28d9;
@@ -194,6 +18,9 @@
   --blanco: #ffffff;
 }
 
+/* ==========================================================================
+   Estilos base de la página (index.html y recoveryPassword.html)
+   ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -210,11 +37,232 @@ body {
   padding: 20px;
 }
 
-.shake-horizontal {
-  -webkit-animation: shake-horizontal 0.8s cubic-bezier(0.455, 0.030, 0.515, 0.955) both;
-  animation: shake-horizontal 0.8s cubic-bezier(0.455, 0.030, 0.515, 0.955) both;
+/* ==========================================================================
+   Contenedor principal y panel deslizante (index.html -> .card-container)
+   ========================================================================== */
+.card-container {
+  position: relative;
+  width: min(100%, 860px);
+  display: flex;
+  color: var(--blanco);
+  justify-content: space-between;
+  background: var(--blanco);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(109, 40, 217, 0.15);
+  -webkit-animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+  animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
+  overflow: hidden;
+  padding: 0;
 }
 
+/* Panel de bienvenida que se mueve entre login y registro */
+.svg-slice-container {
+  color: var(--blanco);
+  border-radius: 16px;
+  position: absolute;
+  padding: 36px 28px;
+  justify-content: center;
+  text-align: center;
+  align-content: center;
+  top: 0;
+  right: 0;
+  background: linear-gradient(135deg, var(--morado-hover) 0%, var(--morado) 100%);
+  width: 50%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  transition: transform 0.6s ease-in-out, background 0.3s ease;
+  z-index: 10000;
+}
+
+/* Ondas translúcidas sobre el degradado para adaptarse a cualquier color */
+.svg-slice-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 600' preserveAspectRatio='none'%3E%3Cpath d='M0 240 C200 140 350 340 550 240 C680 175 750 210 800 200 L800 600 L0 600 Z' fill='%23ffffff' fill-opacity='0.06'/%3E%3Cpath d='M0 320 C180 220 360 420 560 320 C690 255 750 290 800 280 L800 600 L0 600 Z' fill='%23ffffff' fill-opacity='0.08'/%3E%3Cpath d='M0 400 C180 300 370 500 570 400 C700 335 760 370 800 360 L800 600 L0 600 Z' fill='%23ffffff' fill-opacity='0.10'/%3E%3Cpath d='M0 480 C200 390 380 570 580 480 C700 425 760 455 800 445 L800 600 L0 600 Z' fill='%23ffffff' fill-opacity='0.12'/%3E%3C/svg%3E") center/cover no-repeat;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.svg-slice-container > div {
+  position: relative;
+  z-index: 1;
+}
+
+/* Estados de posición del panel (los alterna script.js) */
+.message-svg-slice-register {
+  display: none;
+  background-position: left center;
+}
+
+.image-svg-slice-right {
+  transform: translateX(-100%);
+  background-position: right center;
+}
+
+.image-svg-slice-left {
+  transform: translateX(0%);
+}
+
+.image-svg-slice p {
+  color: var(--blanco);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-top: 20px;
+}
+
+/* Botón dentro del panel deslizante */
+.btn-container-image-login {
+  width: fit-content;
+  height: fit-content;
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  padding: 5px 10px 5px 10px;
+  background: none;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  color: var(--blanco);
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.25s;
+  margin: 0 auto;
+}
+
+.btn-container-image-login:hover {
+  background: none;
+  border: 2px solid var(--blanco);
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   Formularios de login y registro (#cardLogin y #cardRegister)
+   ========================================================================== */
+.card-register,
+.card-login {
+  width: 50%;
+  padding: 44px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.h2-login {
+  text-align: center;
+  margin-bottom: 25px;
+  color: var(--morado-oscuro);
+  font-weight: 600;
+  font-size: 28px;
+}
+
+.input-group {
+  margin-bottom: 20px;
+}
+
+.label-login {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--morado-oscuro);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.input-login {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid var(--morado-claro);
+  outline: none;
+  transition: 0.25s;
+  background: var(--morado-fondo);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.input-login:focus {
+  border-color: var(--morado);
+  box-shadow: 0 0 0 3px var(--sombra);
+}
+
+/* ==========================================================================
+   Botones y pie de formulario (login, registro y recoveryPassword.html)
+   ========================================================================== */
+.container-btn-recoverypass {
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  width: 100%;
+  padding: 14px;
+  height: fit-content;
+  background: var(--morado);
+  border: none;
+  border-radius: 12px;
+  color: var(--blanco);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+  margin-top: 10px;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:hover {
+  background: var(--morado-hover);
+}
+
+/* Botón secundario gris (usado en recoveryPassword.html para volver) */
+.btn-gray {
+  width: fit-content;
+  padding: 14px;
+  height: fit-content;
+  background: rgb(187, 187, 187);
+  border: none;
+  border-radius: 12px;
+  color: var(--blanco);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s;
+  margin-top: 10px;
+  text-decoration: none;
+}
+
+.footer {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--morado-oscuro);
+}
+
+.footer a {
+  color: var(--morado);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* En escritorio se oculta porque el cambio de vista está en el panel lateral */
+.footer p {
+  display: none;
+}
+
+/* ==========================================================================
+   Modal de mensajes (#modalMensaje en index.html)
+   ========================================================================== */
 .modal {
   display: none;
   position: fixed;
@@ -250,245 +298,124 @@ body {
   cursor: pointer;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
+/* ==========================================================================
+   Spinner de carga al iniciar sesión (#spining en index.html)
+   ========================================================================== */
+.lds-ring {
+  color: var(--morado);
+  display: inline-block;
+  position: relative;
+  width: 20px;
+  height: 20px;
+  justify-items: center;
+}
 
-  to {
-    opacity: 1;
-  }
+.lds-ring,
+.lds-ring div {
+  box-sizing: border-box;
+}
+
+.lds-ring div {
+  display: block;
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  animation: lds-ring 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  border-color: currentColor transparent transparent transparent;
+}
+
+.lds-ring div:nth-child(1) { animation-delay: -0.45s; }
+.lds-ring div:nth-child(2) { animation-delay: -0.3s; }
+.lds-ring div:nth-child(3) { animation-delay: -0.15s; }
+
+/* ==========================================================================
+   Animaciones y clases auxiliares (las agrega/quita script.js)
+   ========================================================================== */
+.animate-enter {
+  animation: enterUp 0.6s ease forwards;
+}
+
+.animate-exit {
+  animation: exitDown 0.6s ease forwards;
+}
+
+.shake-horizontal {
+  -webkit-animation: shake-horizontal 0.8s cubic-bezier(0.455, 0.030, 0.515, 0.955) both;
+  animation: shake-horizontal 0.8s cubic-bezier(0.455, 0.030, 0.515, 0.955) both;
+}
+
+@-webkit-keyframes scale-up-center {
+  0% { -webkit-transform: scale(0.5); transform: scale(0.5); }
+  100% { -webkit-transform: scale(1); transform: scale(1); }
+}
+
+@keyframes scale-up-center {
+  0% { -webkit-transform: scale(0.5); transform: scale(0.5); }
+  100% { -webkit-transform: scale(1); transform: scale(1); }
+}
+
+@keyframes enterUp {
+  0% { opacity: 0; transform: translateX(100px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes exitDown {
+  0% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(10px); }
+}
+
+@-webkit-keyframes shake-horizontal {
+  0%, 100% { -webkit-transform: translateX(0); transform: translateX(0); }
+  10%, 30%, 50%, 70% { -webkit-transform: translateX(-10px); transform: translateX(-10px); }
+  20%, 40%, 60% { -webkit-transform: translateX(10px); transform: translateX(10px); }
+  80% { -webkit-transform: translateX(8px); transform: translateX(8px); }
+  90% { -webkit-transform: translateX(-8px); transform: translateX(-8px); }
+}
+
+@keyframes shake-horizontal {
+  0%, 100% { -webkit-transform: translateX(0); transform: translateX(0); }
+  10%, 30%, 50%, 70% { -webkit-transform: translateX(-10px); transform: translateX(-10px); }
+  20%, 40%, 60% { -webkit-transform: translateX(10px); transform: translateX(10px); }
+  80% { -webkit-transform: translateX(8px); transform: translateX(8px); }
+  90% { -webkit-transform: translateX(-8px); transform: translateX(-8px); }
+}
+
+@keyframes lds-ring {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes slideDown {
-  from {
-    transform: translateY(-40px);
-    opacity: 0;
-  }
-
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
 }
 
-.card-container {
-  position: relative;
-  width: min(100%, 860px);
-  display: flex;
-  color: var(--blanco);
-  justify-content: space-between;
-  background: var(--blanco);
-  border-radius: 16px;
-  box-shadow: 0 8px 30px rgba(109, 40, 217, 0.15);
-  -webkit-animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
-  animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
-  overflow: hidden;
-  padding: 0;
-}
-
-.svg-slice-container {
-  color: var(--blanco);
-  border-radius: 16px;
-  position: absolute;
-  padding: 36px 28px;
-  justify-content: center;
-  text-align: center;
-  align-content: center;
-  top: 0;
-  right: 0;
-  background: url("./sources/assets/backagroundLogin.png") center/cover no-repeat;
-  width: 50%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  overflow: hidden;
-  transition: transform 0.6s ease-in-out;
-  z-index: 10000;
-}
-
-.message-svg-slice-register {
-  display: none;
-  background-position: left center;
-}
-
-.image-svg-slice-right {
-  transform: translateX(-100%);
-  background-position: right center;
-
-}
-
-.image-svg-slice-left {
-  transform: translateX(0%);
-}
-
-.image-svg-slice p {
-  color: var(--blanco);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.5;
-  margin-top: 20px;
-}
-
-.card-register,
-.card-login {
-  width: 50%;
-  padding: 44px 40px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.btn-container-image-login {
-  width: fit-content;
-  height: fit-content;
-  align-items: center;
-  justify-content: center;
-  display: flex;
-  padding: 5px 10px 5px 10px;
-  background: none;
-  border: none;
-  border-radius: 12px;
-  color: var(--blanco);
-  font-size: 16px;
-  font-weight: 600;
-  transition: 0.25s;
-  margin-top: 10px;
-  margin: 0 auto;
-  border: 2px solid transparent;
-}
-
-.btn-container-image-login:hover {
-  background: var(--blanco);
-  width: fit-content;
-  height: fit-content;
-  align-items: center;
-  justify-content: center;
-  display: flex;
-  padding: 5px 10px 5px 10px;
-  background: none;
-  border: 2px solid var(--blanco);
-  font-weight: 600;
-  cursor: pointer;
-  margin: 0 auto;
-}
-
-.h2-login {
-  text-align: center;
-  margin-bottom: 25px;
-  color: var(--morado-oscuro);
-  font-weight: 600;
-  font-size: 28px;
-}
-
-.input-group {
-  margin-bottom: 20px;
-  padding: 0px 0px;
-}
-
-.label-login {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--morado-oscuro);
-  display: block;
-  margin-bottom: 6px;
-}
-
-.input-login {
-  width: 100%;
-  padding: 12px 14px;
-  border-radius: 10px;
-  border: 2px solid var(--morado-claro);
-  outline: none;
-  transition: 0.25s;
-  background: var(--morado-fondo);
-  font-family: inherit;
-  font-size: 14px;
-}
-
-.input-login:focus {
-  border-color: var(--morado);
-  box-shadow: 0 0 0 3px var(--sombra);
-}
-
-.container-btn-recoverypass {
-  display: flex;
-  gap: 10px;
-}
-
-.btn {
-  width: 100%;
-  padding: 14px;
-  height: fit-content;
-  background: var(--morado);
-  border: none;
-  border-radius: 12px;
-  color: var(--blanco);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.25s;
-  margin-top: 10px;
-}
-
-.btn-gray {
-  width: fit-content;
-  padding: 14px;
-  height: fit-content;
-  background: rgb(187, 187, 187);
-  border: none;
-  border-radius: 12px;
-  color: var(--blanco);
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: 0.25s;
-  margin-top: 10px;
-  text-decoration: none;
-}
-
-.btn:active {
-  transform: scale(0.98);
-}
-
-.btn:hover {
-  background: var(--morado-hover);
-}
-
-.footer {
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  margin-top: 18px;
-  font-size: 14px;
-  color: var(--morado-oscuro);
-}
-
-.footer a {
-  color: var(--morado);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.footer p {
-  display: none;
-}
-
-.footer a:hover {
-  text-decoration: underline;
-}
-
-/* responsive grid */
-/* Tablets ≤ 768px */
+/* ==========================================================================
+   Diseño responsive — Tablets y móviles (≤ 768px)
+   ========================================================================== */
 @media (max-width: 768px) {
   body {
     font-size: 13px;
     padding: 16px;
   }
 
+  /* Se oculta el panel lateral y se alternan las tarjetas desde el pie */
   .svg-slice-container {
     display: none;
+  }
+
+  .card-container {
+    width: 100%;
+    max-width: 400px;
+    border: solid 2px var(--morado-claro);
+    flex-direction: column;
   }
 
   .card-register {
@@ -497,13 +424,6 @@ body {
     padding: 32px 24px;
     -webkit-animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
     animation: scale-up-center 0.4s cubic-bezier(0.390, 0.575, 0.565, 1.000) both;
-  }
-
-  .card-container {
-    width: 100%;
-    max-width: 400px;
-    border: solid 2px var(--morado-claro);
-    flex-direction: column;
   }
 
   .card-login {
@@ -519,6 +439,7 @@ body {
     margin-bottom: 20px;
   }
 
+  /* Muestra los botones de cambio entre login y registro en móvil */
   .footer {
     display: flex;
     flex-wrap: wrap;

@@ -103,7 +103,7 @@ li a {
 }
 
 /* ==========================================================================
-   Botones Globales
+   Botones Globales (dashboard.html, modalUploadFile.js y modalConfim.js)
    ========================================================================== */
 .btn {
     width: 100%;
@@ -130,7 +130,7 @@ li a {
 .btn-subir,
 .btn-upload {
     padding: 10px 20px;
-    background: #6a0dad;
+    background: var(--morado);
     color: #fff;
     border: none;
     border-radius: 8px;
@@ -145,13 +145,32 @@ li a {
     margin-top: 10px;
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: 10px;
 }
 
 .btn-subir:hover,
 .btn-upload:hover {
-    background: #8b23e6;
     background-color: var(--morado-hover);
+}
+
+.btn-close {
+    padding: 10px 20px;
+    background: transparent;
+    color: var(--morado-oscuro);
+    border: 2px solid var(--morado-claro);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    margin-top: 12px;
+    width: 100%;
+    max-width: 260px;
+}
+
+.btn-close:hover {
+    border-color: var(--morado);
+    background-color: var(--morado-fondo);
 }
 
 .btn-cancel-delete {
@@ -190,7 +209,7 @@ li a {
   transition: background-color 0.3s ease;
 }
 /* ==========================================================================
-   Navegación Superior (Header)
+   Navegación Superior / Header (dashboard.html -> header nav)
    ========================================================================== */
 nav {
     background-color: var(--fondo-pagina);
@@ -311,7 +330,7 @@ nav {
 }
 
 /* ==========================================================================
-   Menú Lateral (Sidebar)
+   Menú Lateral / Sidebar (dashboard.html -> #menu-mobile-dashboard)
    ========================================================================== */
 .container-menu-options {
     background: var(--blanco);
@@ -354,28 +373,44 @@ nav {
     transition: all 0.3s ease; /* Transición fluida */
 }
 
-/* Estilo por defecto de los iconos */
+/* Estilo por defecto de los iconos (sobreescribe fill/stroke inline) */
 .menu-options-navegation li svg {
     width: 22px;
     height: 22px;
-    fill: var(--morado);
+    flex-shrink: 0;
     transition: all 0.3s ease;
+}
+
+.menu-options-navegation li svg path[fill]:not([fill="none"]) {
+    fill: var(--morado-oscuro);
+    transition: fill 0.3s ease;
+}
+
+.menu-options-navegation li svg [stroke]:not([stroke="none"]) {
+    stroke: var(--morado-oscuro);
+    transition: stroke 0.3s ease;
 }
 
 /* Efecto Hover/Active (Patinaje sutil) */
 .menu-options-navegation li:hover,
 .menu-options-navegation li:active {
     background-color: var(--morado);
-    color: var(--blanco);
+    color: #ffffff;
     transform: translateX(5px); /* Salto sutil a la derecha */
     box-shadow: 0 4px 10px var(--sombra);
 }
 
-/* Corrección: El icono ahora se vuelve blanco en lugar de desaparecer */
-.menu-options-navegation li:hover svg,
-.menu-options-navegation li:active svg {
-    fill: var(--blanco);
-    display: block; 
+/* Iconos en blanco cuando el fondo es oscuro/morado */
+.menu-options-navegation li:hover svg path[fill]:not([fill="none"]),
+.menu-options-navegation li:active svg path[fill]:not([fill="none"]),
+.menu-options-navegation li.active-nav-item svg path[fill]:not([fill="none"]) {
+    fill: #ffffff;
+}
+
+.menu-options-navegation li:hover svg [stroke]:not([stroke="none"]),
+.menu-options-navegation li:active svg [stroke]:not([stroke="none"]),
+.menu-options-navegation li.active-nav-item svg [stroke]:not([stroke="none"]) {
+    stroke: #ffffff;
 }
 /* ==========================================================================
    Contenido del Dashboard (Estructura Principal)
@@ -437,7 +472,7 @@ nav {
 
 }
 /* ==========================================================================
-   Tarjetas de Archivos
+   Tarjetas de Archivos (renders/renderHome.js, Photos, Video, Papelera y Search)
    ========================================================================== */
 .card-file-dashboard {
     position: relative;
@@ -591,7 +626,7 @@ nav {
 }
 
 /* ==========================================================================
-   Zona de Subida de Archivos y Barras de Progreso
+   Zona de Subida y Barras de Progreso (utils/modalUploadFile.js)
    ========================================================================== */
 .container-btn-subir-file {
     display: flex;
@@ -621,18 +656,42 @@ nav {
     font-style: italic;
 }
 
-.rename-input {
-    padding: 8px;
-    border-radius: 6px;
-    border: 1px solid #aaa;
-    width: 220px;
+.privacy-select,
+select {
+    padding: 10px 36px 10px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--morado-claro);
+    background-color: var(--morado-fondo);
+    color: var(--morado-oscuro);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    width: 100%;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236d28d9' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.privacy-select {
-    padding: 8px;
-    border-radius: 6px;
-    border: 1px solid #aaa;
-    width: 150px;
+.privacy-select:focus,
+select:focus {
+    border-color: var(--morado);
+    box-shadow: 0 0 0 3px var(--sombra);
+}
+
+.rename-input {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--morado-claro);
+    background-color: var(--morado-fondo);
+    color: var(--morado-oscuro);
+    font-family: inherit;
+    font-size: 14px;
+    width: 100%;
 }
 
 .upload-container {
@@ -665,7 +724,7 @@ nav {
 }
 
 /* ==========================================================================
-   Componentes Modales
+   Componentes Modales (modalTexto.js, modalConfim.js y modalShowCard.js)
    ========================================================================== */
 .modal {
     display: none;
@@ -686,36 +745,65 @@ nav {
 .modal-content {
     background: var(--blanco);
     color: var(--morado-oscuro);
-    padding: 30px;
-    border-radius: 16px;
-    width: 90%;
-    max-width: 400px;
-    /* Centrado perfecto en cualquier pantalla */
+    padding: 28px 26px;
+    border-radius: 18px;
+    width: min(92vw, 420px);
+    max-height: 90dvh;
+    overflow-y: auto;
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
     border: 1px solid var(--morado-claro);
-    animation: modalPop 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    animation: modalPop 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.modal-content h2 {
+    margin: 0 0 16px 0;
+    font-size: 1.25rem;
+    padding-right: 34px;
+}
+
+.modal-content label {
+    margin-top: 10px;
+    font-size: 13px;
 }
 
 /* Modal grande para visualizar fotos y videos */
 .modalCardContent {
-    background-color: var(--fondo-pagina);
-    width: fit-content; 
+    background-color: var(--blanco);
+    width: fit-content;
     height: fit-content;
-    padding: 20px;
-    max-width: 1000px; 
-    max-height: 95vh;
+    padding: 24px;
+    max-width: min(94vw, 960px);
+    max-height: 92dvh;
     overflow-y: auto;
-    border-radius: 16px;
+    border-radius: 18px;
+    border: 1px solid var(--morado-claro);
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-    animation: modalPop 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+    animation: modalPop 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.modalCardContent h2 {
+    margin: 0 0 12px 0;
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+.upload-area {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+}
+
+.upload-area .btn-subir,
+.upload-area .btn-upload {
+    width: 100%;
 }
 #modalCardContent{
     width: fit-content;
@@ -921,6 +1009,151 @@ nav {
         transform: translate(-50%, -50%) scale(1);
     }
 }
+/* ==========================================================================
+   Estilos Globales de Iconos SVG (dashboard.html, Photos.js y Video.js)
+   ========================================================================== */
+svg[fill="#634FA2"],
+svg[fill="#634fa2"],
+svg [fill="#634FA2"],
+svg [fill="#634fa2"] {
+    fill: var(--morado-oscuro);
+    transition: fill 0.25s ease;
+}
+
+svg [stroke="#634FA2"],
+svg [stroke="#634fa2"] {
+    stroke: var(--morado-oscuro);
+    transition: stroke 0.25s ease;
+}
+
+svg [fill="#9a8acd"],
+svg [fill="#cadbea"] {
+    fill: var(--morado-claro);
+    transition: fill 0.25s ease;
+}
+
+/* iconos de relleno blanco en botones de navegacion en modo oscuro */
+[data-theme="dark"] .btn-perfil-nav svg path[fill="#fff"],
+[data-theme="dark"] .btn-perfil-nav svg path[fill="#ffffff"] {
+    fill: var(--blanco);
+}
+
+/* iconos de tarjetas y botones con buen contraste */
+.card-file-dashboard svg[fill="#634FA2"],
+.card-file-dashboard svg[fill="#634fa2"] {
+    fill: var(--morado);
+}
+
+[data-theme="dark"] .card-file-dashboard svg[fill="#634FA2"],
+[data-theme="dark"] .card-file-dashboard svg[fill="#634fa2"] {
+    fill: var(--morado-oscuro);
+}
+
+/* ==========================================================================
+   Temas de Color, Modo Oscuro y Selector (utils/themeManager.js)
+   ========================================================================== */
+body,
+nav,
+.container-menu-options,
+.card-file-dashboard,
+.modal-content,
+.modalCardContent,
+input {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* opcion activa en el menu lateral */
+.menu-options-navegation li.active-nav-item {
+    background-color: var(--morado);
+    color: #ffffff;
+    box-shadow: 0 4px 12px var(--sombra);
+}
+
+/* selector de colores dentro del modal de configuracion */
+.seccion-tema-config {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--morado-claro);
+}
+
+.titulo-tema-config {
+    margin-bottom: 10px;
+}
+
+.lista-temas-color {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.btn-tema-color {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-tema-color:hover {
+    transform: scale(1.12);
+}
+
+.btn-tema-color.tema-color-activo {
+    border-color: var(--morado-oscuro);
+    box-shadow: 0 0 0 3px var(--morado-claro);
+    transform: scale(1.1);
+}
+
+.fila-modo-oscuro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.fila-modo-oscuro label {
+    margin: 0;
+    cursor: pointer;
+}
+
+.fila-modo-oscuro input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    accent-color: var(--morado);
+    cursor: pointer;
+    animation: none;
+}
+
+/* ajustes puntuales para modo oscuro */
+[data-theme="dark"] .title-dashboard h1 {
+    color: #f2eef9;
+}
+
+[data-theme="dark"] .info-file-dashboard,
+[data-theme="dark"] .date-file-dashboard {
+    color: #8f89a0;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] .privacy-select,
+[data-theme="dark"] .rename-input {
+    color: var(--morado-oscuro);
+    border-color: var(--morado-claro);
+}
+
+[data-theme="dark"] .card-file-dashboard {
+    border-color: var(--morado-claro);
+}
+
+[data-theme="dark"] .container-menu-options {
+    background: var(--blanco);
+    border-right-color: var(--morado-claro);
+}
+
 /* ==========================================================================
    Diseño Responsivo (Tablets y Dispositivos Móviles)
    ========================================================================== */
@@ -1217,42 +1450,100 @@ nav {
         border: none;
         width: 100%;
         margin: 0;
-        padding: 0;
+        padding: 20px 16px 24px 16px;
         grid-column: span 6;
     }
-    .header-dashboard-files {
-        padding: 10px 20px;
-        gap: 0;
+
+    .header-dashboard-files,
+    .header-fotos-dashboard {
+        padding: 10px 4px 16px 4px;
+        gap: 6px;
     }
 
-     #contentSearch,
-    .content-videos-dashboard ,
+    .header-dashboard-files h2,
+    .header-fotos-dashboard h2 {
+        font-size: 1.15rem;
+        margin: 0 0 4px 0;
+    }
+
+    .header-dashboard-files p,
+    .header-fotos-dashboard p {
+        font-size: 12.5px;
+        margin: 0;
+    }
+
+    .title-dashboard h1 {
+        font-size: 1.25rem;
+    }
+
+    .info-user-nav {
+        font-size: 11.5px;
+        line-height: 1.3;
+    }
+
+    .input-busqueda {
+        font-size: 13px;
+        padding: 9px 14px;
+    }
+
+    .menu-options-navegation li {
+        font-size: 14.5px;
+        height: 46px;
+    }
+
+    .btn-subir,
+    .btn-upload,
+    .btn,
+    .btn-close,
+    .btn-pagination {
+        font-size: 13px;
+        padding: 9px 14px;
+    }
+
+    label {
+        font-size: 12.5px;
+    }
+
+    input,
+    select,
+    .privacy-select,
+    .rename-input {
+        font-size: 13px;
+        padding: 9px 12px;
+    }
+
+    #contentSearch,
+    .content-videos-dashboard,
     .content-Fotos-dashboard,
     .content-home {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr); /* 2 columnas en móvil: más grandes y limpias */
-    gap: 8px; /* Separación cómoda entre tarjetas */
-    padding: 8px; /* Margen exterior en pantalla móvil */
-    width: 100%;
-    max-width: 480px; /* Ajuste para vista móvil */
-    margin: 0 auto;
-    box-sizing: border-box;
-}
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        padding: 10px 0 0 0;
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        box-sizing: border-box;
+    }
 
-.card-file-dashboard {
-    width: 100%;
-    min-width: 0;
-    margin: 0;
-    padding: 6px; /* Espacio interior para el marco morado y textos */
-    font-size: 12px;
-    border: solid 2px var(--morado-fondo);
-    border-radius: 10px;
-    overflow: hidden;
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 6px; /* Espacio limpio entre nombre, imagen y descripción */
-}
+    .card-file-dashboard {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 8px;
+        font-size: 12px;
+        border: solid 1px var(--morado-claro);
+        border-radius: 10px;
+        overflow: hidden;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .title-file-dashboard {
+        font-size: 12.5px;
+    }
 
 .card-file-dashboard img,
 .card-file-dashboard video {

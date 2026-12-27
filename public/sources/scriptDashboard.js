@@ -10,6 +10,7 @@ import { renderSearch } from "./renders/renderSearch.js";
 import { renderPhotos } from "./renders/renderSectionPhotos.js"
 import { renderVideos } from "./renders/renderSectionVideo.js";
 import { renderPapelera } from "./renders/renderSectionPapelera.js"
+import { generarHtmlSelectorTema, inicializarEventosSelectorTema } from "./utils/themeManager.js";
 
 //redigirir si no hay session
 const session = localStorage.getItem("token") || sessionStorage.getItem("token");
@@ -33,27 +34,36 @@ showUserBody()
 //abrir modal de configuracion
 capturarItem("btn-perfil-confi-nav").addEventListener('click', async () => {
   let contentConfig = `<div>
-                        <h2>Configuracion</h2>
+                        <h2>Configuración</h2>
                         <div>
                           <label for="changeNameUser">Cambiar usuario:</label>
                           <input type="text" id="changeNameUser">
                         </div>
                         <div>
                           <label for="changePassUser">Nueva contraseña:</label>
-                          <input type="pass" id="changePassUser" minlength="8">
+                          <input type="password" id="changePassUser" minlength="8">
                         </div>
                         <div>
                           <label for="PassUserConfig">Contraseña actual:</label>
-                          <input type="pass" id="PassUserConfig" minlength="8">
+                          <input type="password" id="PassUserConfig" minlength="8">
                         </div>
+                        ${generarHtmlSelectorTema()}
                     </div>`
+  // conectar selector de color y modo oscuro apenas se abre el modal
+  setTimeout(() => inicializarEventosSelectorTema(), 0);
   ///obtener datos del modal
   let btnSendChangeConfigClick = await mostrarConfirmacion(contentConfig)
   if (btnSendChangeConfigClick) {
-    let newNameUser = capturarItem("changeNameUser").value
-    let newPassUser = capturarItem("changePassUser").value
-    let actualPassUser = capturarItem("PassUserConfig").value
-    if (actualPassUser != "" && (newNameUser != "" || newPassUser != "" && newPassUser.length >= 8)) {
+    let newNameUser = capturarItem("changeNameUser").value.trim()
+    let newPassUser = capturarItem("changePassUser").value.trim()
+    let actualPassUser = capturarItem("PassUserConfig").value.trim()
+
+    // si solo cambio el tema o modo oscuro, no pedir contrasena ni mostrar error
+    if (newNameUser === "" && newPassUser === "" && actualPassUser === "") {
+      return;
+    }
+
+    if (actualPassUser != "" && (newNameUser != "" || (newPassUser != "" && newPassUser.length >= 8))) {
       let statusChangeDataUser = await changeDataUser(newNameUser, newPassUser, actualPassUser)
       if (statusChangeDataUser.success) {
         if (newNameUser != "") {
@@ -93,29 +103,44 @@ function mostrarSeccion(nombreVer) {
   capturarItem("menu-mobile-dashboard").classList.remove("menu-mobile-dashboard-open");
 }
 
+//marcar opcion activa en el menu lateral
+function marcarMenuActivo(itemId) {
+  const items = document.querySelectorAll(".menu-options-navegation li");
+  items.forEach(item => item.classList.remove("active-nav-item"));
+  const activo = capturarItem(itemId);
+  if (activo) activo.classList.add("active-nav-item");
+}
+
 btnHomeDashboard.addEventListener("click", () => {
   mostrarSeccion("sectionHomeDashboard");
+  marcarMenuActivo("btnHomeDashboard");
   initPollingHome()
   console.log("home dashboard");
 });
 
 btnFotosDashboard.addEventListener("click", () => {
   mostrarSeccion("sectionFotosDashboard");
+  marcarMenuActivo("btnFotosDashboard");
   renderPhotos()
   console.log("fotos dashboard");
 });
 
 btnVideosDashboard.addEventListener("click", () => {
   mostrarSeccion("sectionVideosDashboard");
+  marcarMenuActivo("btnVideosDashboard");
   renderVideos()
   console.log("videos dashboard");
 });
 
 btnPapeleraDashboard.addEventListener("click", () => {
   mostrarSeccion("sectionPapeleraDashboard");
+  marcarMenuActivo("btnPapeleraDashboard");
   renderPapelera();
   console.log("papelera")
 })
+
+// marcar home por defecto
+marcarMenuActivo("btnHomeDashboard");
 
 //inicializar vista dashboard
 mostrarSeccion("sectionHomeDashboard");

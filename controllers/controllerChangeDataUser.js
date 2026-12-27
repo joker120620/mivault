@@ -22,7 +22,7 @@ export const changeDataUser = async (email, newPassword, newNameUser) => {
         // Solo actualizar Contraseña (Nombre viene vacío/null)
         else if (newPassword && !newNameUser) {
             const hashedPassword = await hashearPassword(newPassword);
-            sql = "UPDATE tbl_users SET pass_user = ? WHERE email_user = ?";
+            sql = "UPDATE tbl_users SET password_user = ? WHERE email_user = ?";
             params = [hashedPassword, email];
         }
 

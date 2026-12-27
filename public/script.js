@@ -1,4 +1,5 @@
 import { fetchData } from "./sources/utils/peticionServer.js";
+import "./sources/utils/themeManager.js";
 localStorage.removeItem("usuario") || sessionStorage.removeItem("usuario");
 localStorage.removeItem("token") || sessionStorage.removeItem("token");
 // funcion capyurar items
