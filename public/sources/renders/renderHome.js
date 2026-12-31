@@ -1,7 +1,9 @@
 import { fetchData, fetchDataWithToken } from "../utils/peticionServer.js";
+import { EMPTY_BOX_ICON } from "../utils/emptyBoxIcon.js";
+import { crearBotonFavorito } from "../utils/favoritesManager.js";
 
-const BASE_URL = "http://192.168.0.112:3000";
-const url_server = "http://192.168.0.112:3000/api/files/public";
+const BASE_URL = "http://localhost:3000";
+const url_server = "http://localhost:3000/api/files/public";
 
 const INTERVALO_ACTUALIZACION = 10000;
 
@@ -33,7 +35,7 @@ export async function renderHome() {
     ) {
       seccionHome.innerHTML = `
         <div class="card-file-empty">
-            <img src="https://cdn-icons-png.flaticon.com/512/5445/5445197.png" alt="imagen de archivo">
+            ${EMPTY_BOX_ICON}
             <p class="title-file-dashboard">No hay Nada</p>
         </div>
       `;
@@ -68,33 +70,80 @@ export async function renderHome() {
       card.classList.add("card-file-dashboard");
 
       if (item.type === "image") {
+        const favBtn = crearBotonFavorito(
+          {
+            id: item.id_image,
+            type: "image",
+            title: item.file_name_image,
+            thumb: item.file_path_thumbnail,
+            owner: item.owner_name,
+            date: item.created_at_image,
+          },
+          "fav-on-home",
+        );
         card.innerHTML = `
           <span class="loader" id="loaderImage${item.id_image}" style="display: none;"></span>
           <input disabled type="checkbox" class="checkbox-delete-file" id="${item.id_image}" data-type="image">
+          ${favBtn}
           <img src="${BASE_URL + item.file_path_thumbnail}" alt="${item.file_name_image}" loading="lazy">
-          <p class="title-file-dashboard">${item.file_name_image}</p>
-          <p class="info-file-dashboard">Compartido por: ${item.owner_name}</p>
-          <p class="date-file-dashboard">${item.date.toLocaleString()}.</p>
+          <div class="card-home-overlay">
+            <p class="title-file-dashboard">${item.file_name_image}</p>
+            <p class="info-file-dashboard">Compartido por: ${item.owner_name}</p>
+            <p class="date-file-dashboard">${item.date.toLocaleString()}.</p>
+          </div>
         `;
       } else if (item.type === "video") {
+        const favBtn = crearBotonFavorito(
+          {
+            id: item.id_video,
+            type: "video",
+            title: item.file_name_video,
+            thumb: item.thumbnail_path_video,
+            owner: item.owner_name,
+            date: item.created_at_video,
+          },
+          "fav-on-home",
+        );
         card.innerHTML = `
-          <span class="loader" id="loaderVideo${item.id_video}" style="display: none;">hpls</span>
+          <span class="loader" id="loaderVideo${item.id_video}" style="display: none;"></span>
           <input disabled type="checkbox" class="checkbox-delete-file" id="${item.id_video}" data-type="video">
+          ${favBtn}
+          <span class="card-home-video-badge" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="#ffffff">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </span>
           <div class="container-video-modal">
-              <img src="${BASE_URL + item.thumbnail_path_video}" loading="lazy">
+              <img src="${BASE_URL + item.thumbnail_path_video}" alt="${item.file_name_video}" loading="lazy">
           </div>
-          <p class="title-file-dashboard">${item.file_name_video}</p>
-          <p class="info-file-dashboard">Compartido por: ${item.owner_name}.</p>
-          <p class="date-file-dashboard">${item.date.toLocaleString()}.</p>
+          <div class="card-home-overlay">
+            <p class="title-file-dashboard">${item.file_name_video}</p>
+            <p class="info-file-dashboard">Compartido por: ${item.owner_name}.</p>
+            <p class="date-file-dashboard">${item.date.toLocaleString()}.</p>
+          </div>
         `;
       } else if (item.type === "document") {
+        const favBtn = crearBotonFavorito(
+          {
+            id: item.id_document,
+            type: "document",
+            title: item.file_name_document,
+            owner: item.owner_name || "Usuario #" + item.user_id_document,
+            date: item.created_at_document,
+            path: item.file_path_document,
+          },
+          "fav-on-home",
+        );
         card.innerHTML = `
-          <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="doc-icon"/>
-          <a href="${BASE_URL + item.file_path_document}" target="_blank" class="title-file-dashboard">
-              ${item.file_name_document}
-          </a>
-          <p class="info-file-dashboard">Compartido por: Usuario #${item.user_id_document}</p>
-          <p class="date-file-dashboard">${item.date.getTime() ? item.date.toLocaleString() : ""}</p>
+          ${favBtn}
+          <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="doc-icon" alt="${item.file_name_document}"/>
+          <div class="card-home-overlay">
+            <a href="${BASE_URL + item.file_path_document}" target="_blank" class="title-file-dashboard">
+                ${item.file_name_document}
+            </a>
+            <p class="info-file-dashboard">Compartido por: ${item.owner_name || "Usuario #" + item.user_id_document}</p>
+            <p class="date-file-dashboard">${item.date.getTime() ? item.date.toLocaleString() : ""}</p>
+          </div>
         `;
       }
 

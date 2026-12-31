@@ -153,7 +153,7 @@
                             d="M3.56 5.69c1.55 0 2.42-.87 2.42-2.42S5.11.84 3.56.84s-2.42.87-2.42 2.42c0 1.55.87 2.42 2.42 2.42m6.29 0c1.07 0 1.68-.6 1.68-1.67s-.6-1.67-1.67-1.67c-1.07 0-1.67.6-1.67 1.68s.6 1.68 1.67 1.68M4.09 12.99a1.05 1.05 0 0 1-.94-.89c-.09-.6-.18-1.23-.18-1.87c0-.64.09-1.27.18-1.87c.07-.47.46-.84.94-.88l.25-.02c.81-.07 1.65-.14 2.51-.14c.86 0 1.7.07 2.51.14l.25.02c.48.04.87.41.94.89c.04.26.08.52.11.78c.57-.25 1.24-.64 1.7-.91c.27-.16.63-.04.72.26c.38 1.22.38 2.33.01 3.51c-.09.3-.45.41-.71.25c-.45-.27-1.14-.66-1.71-.92c-.03.27-.07.53-.11.78c-.07.48-.46.84-.94.89l-.24.02c-.81.07-1.65.14-2.51.14s-1.7-.07-2.5-.14z" />
                     </svg>Videos
                 </li>
-                <li>
+                <li id="btnDocumentosDashboard">
                     <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21">
                         <title>document</title>
                         <g fill="none" fill-rule="evenodd" stroke="#634fa2" stroke-linecap="round"
@@ -164,19 +164,7 @@
                         </g>
                     </svg>Documentos
                 </li>
-                <li>
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
-                        <title>folder-shared-01</title>
-                        <g fill="none" stroke="#634fa2" stroke-width="1.5">
-                            <path stroke-linejoin="round"
-                                d="M16.36 21h4.28c.89 0 1.63-.6 1.26-1.25C21.31 18.72 20.01 18 18.5 18s-2.81.72-3.4 1.75c-.37.65.38 1.25 1.26 1.25Z" />
-                            <path d="M18.5 15.5a1.75 1.75 0 1 0 0-3.5a1.75 1.75 0 0 0 0 3.5Z" />
-                            <path stroke-linecap="round"
-                                d="M12 21c-4.72 0-7.07 0-8.54-1.46C2 18.07 2 15.72 2 11V7.94c0-1.82 0-2.72.38-3.41A3 3 0 0 1 3.54 3.38C4.22 3 5.13 3 6.95 3C8.11 3 8.69 3 9.2 3.19c1.16.44 1.64 1.49 2.17 2.54L12 7M8 7h8.75c2.11 0 3.16 0 3.92.51a3 3 0 0 1 .83.83c.39.59.48 1.36.5 2.67" />
-                        </g>
-                    </svg>Compartidos
-                </li>
-                <li>
+                <li id="btnFavoritosDashboard">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
                         <title>favorite-light</title>
                         <path fill="none" stroke="#634fa2"
@@ -205,25 +193,29 @@
             </div>
         </section>
         <section class="container-content-dashboard" id="sectionFotosDashboard" style="display: none;">
-            <div class="header-fotos-dashboard">
-                <h2>Mis Fotos</h2>
-                <p>Administra tus fotos almacenadas en MyVault</p>
-                <div class="container-btn-subir-file">
-                    <button id="btnUploadPhoto" class="btn-subir">Subir Foto <svg xmlns="http://www.w3.org/2000/svg"
-                            height="24px" viewBox="0 -960 960 960" width="24px" fill="#ffff">
+            <div class="header-fotos-dashboard media-section-header">
+                <div class="media-section-title">
+                    <h2>Mis Fotos</h2>
+                    <p>Administra tus fotos almacenadas en MyVault</p>
+                </div>
+                <div class="container-btn-subir-file media-toolbar">
+                    <button id="btnUploadPhoto" class="btn-subir btn-media-upload">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="currentColor">
                             <path
                                 d="M440-320v-326L336-542l-56-58 200-200 200 200-56 58-104-104v326h-80ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z" />
-                        </svg></button>
-                    <div>
+                        </svg>
+                        <span>Subir Foto</span>
+                    </button>
+                    <div class="media-toolbar-actions">
                         <button class="btn-cancel-delete" id="btnCancelDeleteFoto">Cancelar</button>
-                        <button class="btn-delete-file" id="btnEliminarFoto"><svg xmlns="http://www.w3.org/2000/svg"
-                                height="24px" viewBox="0 -960 960 960" width="24px" fill="#BB271A">
+                        <button class="btn-delete-file btn-media-delete" id="btnEliminarFoto" title="Seleccionar fotos para eliminar">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="currentColor">
                                 <path
                                     d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z" />
-                            </svg></button>
-
+                            </svg>
+                            <span class="btn-delete-label">Eliminar</span>
+                        </button>
                     </div>
-
                 </div>
             </div>
             <div class="content-Fotos-dashboard" id="content-Fotos-dashboard">
@@ -232,67 +224,114 @@
 
         </section>
         <section class="container-content-dashboard" id="sectionVideosDashboard" style="display: none;">
-            <div class="header-fotos-dashboard">
-                <h2>Mis Videos</h2>
-                <p>Administra tus videos almacenados en MyVault</p>
-                <div class="container-btn-subir-file">
-                    <button id="btnUploadVideo" class="btn-subir">Subir Video <svg xmlns="http://www.w3.org/2000/svg"
-                            height="24px" viewBox="0 -960 960 960" width="24px" fill="#ffff">
+            <div class="header-fotos-dashboard media-section-header">
+                <div class="media-section-title">
+                    <h2>Mis Videos</h2>
+                    <p>Administra tus videos almacenados en MyVault</p>
+                </div>
+                <div class="container-btn-subir-file media-toolbar">
+                    <button id="btnUploadVideo" class="btn-subir btn-media-upload">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="currentColor">
                             <path
                                 d="M440-320v-326L336-542l-56-58 200-200 200 200-56 58-104-104v326h-80ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z" />
                         </svg>
+                        <span>Subir Video</span>
                     </button>
-                    <div>
+                    <div class="media-toolbar-actions">
                         <button class="btn-cancel-delete" id="btnCancelDeleteVideo">Cancelar</button>
-                        <button class="btn-delete-file" id="btnEliminarVideo"><svg xmlns="http://www.w3.org/2000/svg"
-                                height="24px" viewBox="0 -960 960 960" width="24px" fill="#BB271A">
+                        <button class="btn-delete-file btn-media-delete" id="btnEliminarVideo" title="Seleccionar videos para eliminar">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="currentColor">
                                 <path
                                     d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z" />
-                            </svg></button>
-
+                            </svg>
+                            <span class="btn-delete-label">Eliminar</span>
+                        </button>
                     </div>
-
                 </div>
-
-
-
             </div>
 
             <div class="content-videos-dashboard" id="content-videos-dashboard">
             </div>
         </section>
         <section class="container-content-dashboard" id="sectionDocumentosDashboard" style="display: none;">
-            <div class="header-dashboard-files" id="header-dashboard-files-documents">
+            <div class="header-fotos-dashboard media-section-header" id="header-dashboard-files-documents">
+                <div class="media-section-title">
+                    <h2>Mis Documentos</h2>
+                    <p>Organiza tus PDF, Word, hojas de cálculo y notas en MyVault</p>
+                </div>
+                <div class="container-btn-subir-file media-toolbar">
+                    <button id="btnUploadDocument" class="btn-subir btn-media-upload">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="currentColor">
+                            <path
+                                d="M440-320v-326L336-542l-56-58 200-200 200 200-56 58-104-104v326h-80ZM240-160q-33 0-56.5-23.5T160-240v-120h80v120h480v-120h80v120q0 33-23.5 56.5T720-160H240Z" />
+                        </svg>
+                        <span>Subir Documento</span>
+                    </button>
+                    <div class="media-toolbar-actions">
+                        <button class="btn-cancel-delete" id="btnCancelDeleteDoc">Cancelar</button>
+                        <button class="btn-delete-file btn-media-delete" id="btnEliminarDocumento" title="Seleccionar documentos para eliminar">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="currentColor">
+                                <path
+                                    d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z" />
+                            </svg>
+                            <span class="btn-delete-label">Eliminar</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="search-tabs-container section-filter-bar" id="docsFilterBar"></div>
+            </div>
+            <div class="content-documents-dashboard" id="contentDocuments">
 
             </div>
-            <div class="content-home" id="contentDocuments">
-                <span class="loader-content-home"></span>
-
-            </div>
-        </section>
-        <section class="container-content-dashboard" id="sectionCompartidosDashboard" style="display: none;">
-            <div class="header-dashboard-files" id="header-dashboard-files-shared">
-
-            </div>
-            <div class="content-home" id="contentShared">
-                <span class="loader-content-home"></span>
-
-            </div>  
         </section>
         <section class="container-content-dashboard" id="sectionFavoritosDashboard" style="display: none;">
-            <div class="header-dashboard-files" id="header-dashboard-files-favorites">
-
+            <div class="header-fotos-dashboard media-section-header" id="header-dashboard-files-favorites">
+                <div class="media-section-title">
+                    <h2>Mis Favoritos</h2>
+                    <p>Tus fotos, videos y documentos guardados para encontrarlos rápido</p>
+                </div>
+                <div class="container-btn-subir-file media-toolbar">
+                    <div class="search-tabs-container section-filter-bar" id="favsFilterBar"></div>
+                    <div class="media-toolbar-actions">
+                        <button class="btn-delete-file btn-media-delete" id="btnLimpiarFavoritos" title="Vaciar lista de favoritos">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="currentColor">
+                                <path
+                                    d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z" />
+                            </svg>
+                            <span class="btn-delete-label">Limpiar favoritos</span>
+                        </button>
+                    </div>
+                </div>
             </div>
-            <div class="content-home" id="contentFavorites">
-                <span class="loader-content-home"></span>
+            <div class="content-favorites-dashboard" id="contentFavorites">
 
             </div>
         </section>
         <section class="container-content-dashboard" id="sectionPapeleraDashboard" style="display: none;">
-            <div class="header-dashboard-files" id="header-dashboard-files-trash">
-
+            <div class="header-fotos-dashboard media-section-header" id="header-dashboard-files-trash">
+                <div class="media-section-title">
+                    <h2>Papelera</h2>
+                    <p>Tus archivos eliminados. Selecciona los que quieras restaurar o vacía la papelera.</p>
+                </div>
+                <div class="container-btn-subir-file media-toolbar">
+                    <button id="btnRestaurarPapelera" class="btn-subir btn-media-upload btn-trash-restore" title="Seleccionar archivos para restaurar">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="currentColor">
+                            <path d="M440-122q-121-15-200.5-105.5T160-440q0-66 26-126.5T260-672l57 57q-38 34-57.5 79T240-440q0 88 56 155.5T440-202v80Zm80 0v-80q87-16 143.5-83T720-440q0-100-70-170t-170-70h-3l44 44-56 56-140-140 140-140 56 56-44 44h3q134 0 227 93t93 227q0 121-79.5 211.5T520-122Z" />
+                        </svg>
+                        <span class="btn-restore-label">Restaurar</span>
+                    </button>
+                    <div class="media-toolbar-actions">
+                        <button class="btn-cancel-delete" id="btnCancelRestoreTrash">Cancelar</button>
+                        <button class="btn-delete-file btn-media-delete" id="btnVaciarPapelera" title="Vaciar papelera por completo">
+                            <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="currentColor">
+                                <path d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z" />
+                            </svg>
+                            <span class="btn-delete-label">Vaciar papelera</span>
+                        </button>
+                    </div>
+                </div>
             </div>
-            <div class="content-home" id="contentTrash">
+            <div class="content-home content-trash-grid" id="contentTrash">
                 <span class="loader-content-home"></span>
 
             </div>

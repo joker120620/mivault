@@ -26,7 +26,7 @@ app.use(
   "/uploads",
   (req, res, next) => {
     const referer = req.get("Referer");
-    const host = req.get("host"); // Detecta automáticamente si estás en 192.168.0.112 o en producción
+    const host = req.get("host"); // Detecta automáticamente si estás en localhost o en producción
 
     if (!referer || !referer.includes(host)) {
       return res.status(404).sendFile(path.resolve("public/404.html"));

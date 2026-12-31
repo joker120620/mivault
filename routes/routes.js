@@ -15,6 +15,7 @@ import { uploadVideo } from "../controllers/controllerUploadVideo.js";
 import { changeDataUser } from "../controllers/controllerChangeDataUser.js";
 import { deleteFiles } from '../controllers/ControllerDeleteFiles.js'
 import { getTrashUser } from '../controllers/controllerGetTrashUser.js'
+import { restoreTrashFiles, emptyTrashUser } from '../controllers/controllerTrashActions.js'
 const router = Router();
 const storage = multer.memoryStorage();
 const upload = multer({ storage });
@@ -88,8 +89,8 @@ router.get("/api/files/public", async (req, res) => {
 });
 //buscar archivos por query
 router.get("/api/search", auth, async (req, res) => {
-    const { q, page } = req.query;
-    const data = await searchFilesInBd(q, page);
+    const { q, page, pageUsers, pageImages, pageVideos, pageDocuments } = req.query;
+    const data = await searchFilesInBd(q, page, pageUsers, pageImages, pageVideos, pageDocuments);
     res.json(data);
 });
 
@@ -205,6 +206,17 @@ router.get("/api/files/trash", auth, async (req, res) => {
     console.log("usuario queriendo ver papelera " + req.user.id_user)
     let response = await getTrashUser(req.user.id_user)
     res.json(response)
+});
+//restaurar archivos seleccionados de la papelera
+router.post("/api/files/trash/restore", auth, async (req, res) => {
+    const { items } = req.body;
+    const response = await restoreTrashFiles(items, req.user.id_user);
+    res.json(response);
+});
+//vaciar papelera del usuario definitivamente
+router.post("/api/files/trash/empty", auth, async (req, res) => {
+    const response = await emptyTrashUser(req.user.id_user);
+    res.json(response);
 });
 // Proteger la visualizacion directa de archivos en la carpeta uploads
 router.get("/uploads/:filename", auth, (req, res) => {

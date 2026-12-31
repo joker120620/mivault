@@ -1,6 +1,6 @@
 import { mostrarMensaje } from "./modalTexto.js";
 import { fetchDataWithToken } from "./peticionServer.js";
-const URL_API = "http://192.168.0.112:3000";
+const URL_API = "http://localhost:3000";
 //obtener email del usuario guardado
 const emailUserAguard =
   localStorage.getItem("user_email") || sessionStorage.getItem("user_email");

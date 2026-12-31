@@ -1,11 +1,15 @@
 import { fetchDataWithToken } from "../utils/peticionServer.js";
+import { mostrarPerfilUsuario } from "../utils/modalUserProfile.js";
+import { EMPTY_BOX_ICON } from "../utils/emptyBoxIcon.js";
+import { crearBotonFavorito } from "../utils/favoritesManager.js";
 
-const BASE_URL = "http://192.168.0.112:3000";
+const BASE_URL = "http://localhost:3000";
 
+const PAGE_SIZE = 10;
 const searchCache = {};
 let activeTab = "all";
 
-// Objeto para llevar el control independiente de la paginacion por cada seccion
+// Control independiente de la paginación por cada tipo
 const statePages = {
   all: 1,
   users: 1,
@@ -14,11 +18,49 @@ const statePages = {
   documents: 1,
 };
 
+// Guardar los totales reales de cada búsqueda para que no cambien al paginar
+const totalsCache = {};
+
+function escapeHtml(text = "") {
+  return String(text)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function renderSearchHeader(query, totalCount = null) {
+  const header = document.getElementById("header-dashboard-files-search");
+  if (!header) return;
+
+  header.classList.add("search-section-top");
+  header.innerHTML = `
+    <div class="media-section-title search-header-row">
+      <div>
+        <h2>Resultados de búsqueda</h2>
+        <p id="searchQuerySubtitle"></p>
+      </div>
+      ${
+        totalCount !== null
+          ? `<span class="search-total-pill">${totalCount} resultado${totalCount === 1 ? "" : "s"}</span>`
+          : ""
+      }
+    </div>
+  `;
+
+  const subtitle = document.getElementById("searchQuerySubtitle");
+  if (subtitle) {
+    subtitle.textContent = `Mostrando coincidencias para "${query}"`;
+  }
+}
+
 export async function renderSearch(currentQuery, incomingPage = null) {
   try {
     const container = document.getElementById("contentSearch");
+    if (!container) return false;
 
-    // Si incomingPage es 1 (significa que el usuario hizo una nueva busqueda desde el buscador superior)
+    // Si incomingPage es 1 (nueva búsqueda desde la barra superior)
     if (incomingPage === 1) {
       activeTab = "all";
       statePages.all = 1;
@@ -28,38 +70,61 @@ export async function renderSearch(currentQuery, incomingPage = null) {
       statePages.documents = 1;
     }
 
-    // Usamos la pagina actual segun la pestaña activa
-    const currentPage = statePages[activeTab];
-    const cacheKey = `${currentQuery}_${currentPage}`;
+    renderSearchHeader(
+      currentQuery,
+      totalsCache[currentQuery]
+        ? totalsCache[currentQuery].users +
+            totalsCache[currentQuery].images +
+            totalsCache[currentQuery].videos +
+            totalsCache[currentQuery].documents
+        : null,
+    );
+
+    // Cada tipo usa su propia página independiente
+    const pageUsers = activeTab === "all" ? statePages.all : statePages.users;
+    const pageImages = activeTab === "all" ? statePages.all : statePages.images;
+    const pageVideos = activeTab === "all" ? statePages.all : statePages.videos;
+    const pageDocuments =
+      activeTab === "all" ? statePages.all : statePages.documents;
+
+    const cacheKey = `${currentQuery}_u${pageUsers}_i${pageImages}_v${pageVideos}_d${pageDocuments}`;
     let dataSearch;
 
     if (searchCache[cacheKey]) {
       dataSearch = searchCache[cacheKey];
-      console.log(
-        `Datos cargados desde la cache (Pagina ${currentPage}):`,
-        dataSearch,
-      );
     } else {
-      container.innerHTML =
-        '<span class="loader-content-home" style="grid-column: 1 / -1;"></span>';
+      container.innerHTML = `
+        <div class="search-loading-state">
+          <span class="loader-content-home"></span>
+        </div>
+      `;
 
-      const url_search = `${BASE_URL}/api/search?q=${currentQuery}&page=${currentPage}`;
+      const params = new URLSearchParams({
+        q: currentQuery,
+        page: statePages[activeTab],
+        pageUsers,
+        pageImages,
+        pageVideos,
+        pageDocuments,
+      });
+      const url_search = `${BASE_URL}/api/search?${params.toString()}`;
       dataSearch = await fetchDataWithToken(url_search);
-      console.log(
-        `Datos obtenidos del servidor (Pagina ${currentPage}):`,
-        dataSearch,
-      );
 
       if (dataSearch && dataSearch.ok) {
         searchCache[cacheKey] = dataSearch;
+        if (dataSearch.totals) {
+          totalsCache[currentQuery] = dataSearch.totals;
+        }
       }
     }
 
     if (!dataSearch || !dataSearch.ok) {
+      renderSearchHeader(currentQuery, 0);
       container.innerHTML = `
-        <div class="card-file-empty" style="grid-column: 1 / -1;">
-            <img src="https://cdn-icons-png.flaticon.com/512/5445/5445197.png" alt="error">
-            <p class="title-file-dashboard">Ocurrio un error en la busqueda</p>
+        <div class="card-file-empty search-empty-state">
+          ${EMPTY_BOX_ICON}
+          <p class="title-file-dashboard">Ocurrió un error en la búsqueda</p>
+          <p class="info-file-dashboard">Inténtalo de nuevo en unos segundos.</p>
         </div>
       `;
       return false;
@@ -68,189 +133,351 @@ export async function renderSearch(currentQuery, incomingPage = null) {
     renderUI(container, dataSearch, currentQuery);
     return true;
   } catch (error) {
-    console.error("Error al renderizar la busqueda:", error);
+    console.error("Error al renderizar la búsqueda:", error);
     return false;
   }
 }
 
 function renderUI(container, dataSearch, currentQuery) {
   const { users = [], images = [], videos = [], documents = [] } = dataSearch;
-  const currentPage = statePages[activeTab];
+  const totals = dataSearch.totals ||
+    totalsCache[currentQuery] || {
+      users: users.length,
+      images: images.length,
+      videos: videos.length,
+      documents: documents.length,
+    };
+  totalsCache[currentQuery] = totals;
 
-  const getTabStyle = (isActive) => `
-    padding: 8px 16px; 
-    border: 2px solid var(--morado); 
-    border-radius: 20px; 
-    background: ${isActive ? "var(--morado)" : "transparent"}; 
-    color: ${isActive ? "#fff" : "var(--morado)"}; 
-    cursor: pointer; 
-    font-weight: 600;
-    transition: 0.3s;
-    height: fit-content;
-  `;
+  const currentPage = statePages[activeTab];
+  const totalAll =
+    totals.users + totals.images + totals.videos + totals.documents;
+
+  renderSearchHeader(currentQuery, totalAll);
+
+  // Total de páginas exacto para la pestaña activa
+  let totalPages = 1;
+  if (activeTab === "all") {
+    const maxTotal = Math.max(
+      totals.users,
+      totals.images,
+      totals.videos,
+      totals.documents,
+    );
+    totalPages = Math.max(1, Math.ceil(maxTotal / PAGE_SIZE));
+  } else {
+    totalPages = Math.max(1, Math.ceil((totals[activeTab] || 0) / PAGE_SIZE));
+  }
+
+  const hasNextPage = currentPage < totalPages;
+
+  const tabs = [
+    {
+      id: "all",
+      label: "Todos",
+      count: totalAll,
+      icon: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>`,
+    },
+    {
+      id: "users",
+      label: "Usuarios",
+      count: totals.users,
+      icon: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+    },
+    {
+      id: "images",
+      label: "Imágenes",
+      count: totals.images,
+      icon: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`,
+    },
+    {
+      id: "videos",
+      label: "Videos",
+      count: totals.videos,
+      icon: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`,
+    },
+    {
+      id: "documents",
+      label: "Documentos",
+      count: totals.documents,
+      icon: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
+    },
+  ];
 
   let htmlContent = `
-    <div class="search-tabs-container" ">
-      <button class="btn-tab-search" data-tab="all" style="${getTabStyle(activeTab === "all")}">Todos </button>
-      <button class="btn-tab-search" data-tab="users" style="${getTabStyle(activeTab === "users")}">Usuarios </button>
-      <button class="btn-tab-search" data-tab="images" style="${getTabStyle(activeTab === "images")}">Imagenes </button>
-      <button class="btn-tab-search" data-tab="videos" style="${getTabStyle(activeTab === "videos")}">Videos </button>
-      <button class="btn-tab-search" data-tab="documents" style="${getTabStyle(activeTab === "documents")}">Documentos </button>
+    <div class="search-tabs-container">
+      ${tabs
+        .map(
+          (tab) => `
+        <button type="button" class="btn-tab-search ${activeTab === tab.id ? "is-active" : ""}" data-tab="${tab.id}">
+          <span class="tab-icon" aria-hidden="true">${tab.icon}</span>
+          <span>${tab.label}</span>
+          <span class="tab-count">${tab.count}</span>
+        </button>
+      `,
+        )
+        .join("")}
     </div>
   `;
 
-  // Variables para saber si el boton "Siguiente" debe estar activo
-  // (Si devuelve 10 resultados, es probable que haya una pagina siguiente)
-  let hasNextPage = false;
-  if (activeTab === "all") {
-    hasNextPage =
-      users.length === 10 ||
-      images.length === 10 ||
-      videos.length === 10 ||
-      documents.length === 10;
-  } else if (activeTab === "users") {
-    hasNextPage = users.length === 10;
-  } else if (activeTab === "images") {
-    hasNextPage = images.length === 10;
-  } else if (activeTab === "videos") {
-    hasNextPage = videos.length === 10;
-  } else if (activeTab === "documents") {
-    hasNextPage = documents.length === 10;
-  }
-
   let contentAdded = false;
 
-  // Renderizar Usuarios
+  // Sección de Usuarios
   if ((activeTab === "all" || activeTab === "users") && users.length > 0) {
     contentAdded = true;
-    htmlContent += `<div class="separate-seccion-home" style="grid-column: 1 / -1;"><h2>Usuarios Encontrados</h2></div>`;
-    users.forEach((user) => {
-      htmlContent += `
-          <div class="card-file-dashboard" style="justify-content: center;">
-              <img src="./assets/userDefault.png" alt="perfil" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin: 0 auto 10px auto;">
-              <p class="title-file-dashboard">${user.name_user}</p>
-              <p class="info-file-dashboard">${user.email_user}</p>
-          </div>
-        `;
-    });
+    htmlContent += `
+      <div class="search-section-block">
+        <div class="search-section-header">
+          <h3>Usuarios</h3>
+          <span class="search-section-count">${totals.users}</span>
+        </div>
+        <div class="search-grid search-grid-users">
+          ${users
+            .map(
+              (user, index) => `
+            <div class="card-file-dashboard search-user-card" data-user-index="${index}" role="button" tabindex="0" title="Ver perfil de usuario">
+              <img src="./assets/userDefault.png" alt="perfil" class="search-user-avatar">
+              <p class="title-file-dashboard">${escapeHtml(user.name_user)}</p>
+              <p class="info-file-dashboard">${escapeHtml(user.email_user)}</p>
+            </div>
+          `,
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
   }
 
-  // Renderizar Imagenes
+  // Sección de Imágenes
   if ((activeTab === "all" || activeTab === "images") && images.length > 0) {
     contentAdded = true;
-    htmlContent += `<div class="separate-seccion-home" style="grid-column: 1 / -1;"><h2>Imagenes Encontradas</h2></div>`;
-    images.forEach((img) => {
-      const imgSrc = img.file_path_thumbnail
-        ? `${BASE_URL}${img.file_path_thumbnail}`
-        : "";
-      htmlContent += `
-          <div class="card-file-dashboard">
+    htmlContent += `
+      <div class="search-section-block">
+        <div class="search-section-header">
+          <h3>Imágenes</h3>
+          <span class="search-section-count">${totals.images}</span>
+        </div>
+        <div class="search-grid">
+          ${images
+            .map((img) => {
+              const imgSrc = img.file_path_thumbnail
+                ? `${BASE_URL}${img.file_path_thumbnail}`
+                : "";
+              const safeName = escapeHtml(img.file_name_image);
+              const favBtn = crearBotonFavorito(
+                {
+                  id: img.id_image,
+                  type: "image",
+                  title: img.file_name_image,
+                  thumb: img.file_path_thumbnail,
+                  owner: img.owner_name,
+                  date: img.created_at_image,
+                },
+                "fav-on-card",
+              );
+              return `
+            <div class="card-file-dashboard media-card search-media-card">
               <span class="loader" id="loaderImage${img.id_image}" style="display: none;"></span>
-              <input disabled type="checkbox" class="checkbox-delete-file" id="${img.id_image}" data-type="image">
-              <img src="${imgSrc}" alt="${img.file_name_image}" loading="lazy">
-              <p class="title-file-dashboard">${img.file_name_image}</p>
-              <p class="info-file-dashboard">De: ${img.owner_name}</p>
-              <p class="date-file-dashboard">${new Date(img.created_at_image).toLocaleString()}.</p>
-          </div>
-        `;
-    });
+              <div class="media-card-thumb">
+                <input disabled type="checkbox" class="checkbox-delete-file" id="${img.id_image}" data-type="image">
+                ${favBtn}
+                <img src="${imgSrc}" alt="${safeName}" loading="lazy">
+              </div>
+              <div class="media-card-info">
+                <p class="title-file-dashboard" title="${safeName}">${safeName}</p>
+                <p class="info-file-dashboard">De: ${escapeHtml(img.owner_name)}</p>
+              </div>
+            </div>
+          `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
   }
 
-  // Renderizar Videos
+  // Sección de Videos
   if ((activeTab === "all" || activeTab === "videos") && videos.length > 0) {
     contentAdded = true;
-    htmlContent += `<div class="separate-seccion-home" style="grid-column: 1 / -1;"><h2>Videos Encontrados</h2></div>`;
-    videos.forEach((video) => {
-      const videoSrc = video.thumbnail_path_video
-        ? `${BASE_URL}${video.thumbnail_path_video}`
-        : "";
-      htmlContent += `
-          <div class="card-file-dashboard">
+    htmlContent += `
+      <div class="search-section-block">
+        <div class="search-section-header">
+          <h3>Videos</h3>
+          <span class="search-section-count">${totals.videos}</span>
+        </div>
+        <div class="search-grid">
+          ${videos
+            .map((video) => {
+              const videoSrc = video.thumbnail_path_video
+                ? `${BASE_URL}${video.thumbnail_path_video}`
+                : "";
+              const safeName = escapeHtml(video.file_name_video);
+              const favBtn = crearBotonFavorito(
+                {
+                  id: video.id_video,
+                  type: "video",
+                  title: video.file_name_video,
+                  thumb: video.thumbnail_path_video,
+                  owner: video.owner_name,
+                  date: video.created_at_video,
+                },
+                "fav-on-card fav-on-search-video",
+              );
+              return `
+            <div class="card-file-dashboard media-card search-media-card">
               <span class="loader" id="loaderVideo${video.id_video}" style="display: none;"></span>
-              <input disabled type="checkbox" class="checkbox-delete-file" id="${video.id_video}" data-type="video">
-              <div class="container-video-modal">
-                  <img src="${videoSrc}" loading="lazy">
+              <div class="media-card-thumb">
+                <input disabled type="checkbox" class="checkbox-delete-file" id="${video.id_video}" data-type="video">
+                ${favBtn}
+                <span class="search-video-badge" aria-hidden="true">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="#ffffff">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </span>
+                <img src="${videoSrc}" alt="${safeName}" loading="lazy">
               </div>
-              <p class="title-file-dashboard">${video.file_name_video}</p>
-              <p class="info-file-dashboard">De: ${video.owner_name}</p>
-              <p class="date-file-dashboard">${new Date(video.created_at_video).toLocaleString()}.</p>
-          </div>
-        `;
-    });
+              <div class="media-card-info">
+                <p class="title-file-dashboard" title="${safeName}">${safeName}</p>
+                <p class="info-file-dashboard">De: ${escapeHtml(video.owner_name)}</p>
+              </div>
+            </div>
+          `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
   }
 
-  // Renderizar Documentos
+  // Sección de Documentos
   if (
     (activeTab === "all" || activeTab === "documents") &&
     documents.length > 0
   ) {
     contentAdded = true;
-    htmlContent += `<div class="separate-seccion-home" style="grid-column: 1 / -1;"><h2>Documentos Encontrados</h2></div>`;
-    documents.forEach((doc) => {
-      const docSrc = doc.file_path_document
-        ? `${BASE_URL}${doc.file_path_document}`
-        : "#";
-      htmlContent += `
-          <div class="card-file-dashboard">
-              <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="doc-icon" style="width: 80px; height: 80px; object-fit: contain; margin: 0 auto 10px auto;"/>
-              <a href="${docSrc}" target="_blank" class="title-file-dashboard">${doc.file_name_document}</a>
-              <p class="info-file-dashboard">De: ${doc.owner_name}</p>
-          </div>
-        `;
-    });
-  }
-
-  // Mensaje de vacio si no hay nada en la pestaña seleccionada
-  if (!contentAdded) {
     htmlContent += `
-      <div class="card-file-empty" style="grid-column: 1 / -1; margin-top: 20px;">
-          <p class="title-file-dashboard">No se encontraron resultados en esta seccion.</p>
+      <div class="search-section-block">
+        <div class="search-section-header">
+          <h3>Documentos</h3>
+          <span class="search-section-count">${totals.documents}</span>
+        </div>
+        <div class="search-grid">
+          ${documents
+            .map((doc) => {
+              const docSrc = doc.file_path_document
+                ? `${BASE_URL}${doc.file_path_document}`
+                : "#";
+              const safeName = escapeHtml(doc.file_name_document);
+              const favBtn = crearBotonFavorito(
+                {
+                  id: doc.id_document,
+                  type: "document",
+                  title: doc.file_name_document,
+                  owner: doc.owner_name,
+                  date: doc.created_at_document,
+                  path: doc.file_path_document,
+                },
+                "fav-on-card",
+              );
+              return `
+            <div class="card-file-dashboard media-card search-media-card">
+              <div class="media-card-thumb trash-doc-thumb">
+                ${favBtn}
+                <img src="https://cdn-icons-png.flaticon.com/512/337/337946.png" class="doc-icon" alt="${safeName}"/>
+              </div>
+              <div class="media-card-info">
+                <a href="${docSrc}" target="_blank" class="title-file-dashboard" title="${safeName}">${safeName}</a>
+                <p class="info-file-dashboard">De: ${escapeHtml(doc.owner_name)}</p>
+              </div>
+            </div>
+          `;
+            })
+            .join("")}
+        </div>
       </div>
     `;
   }
 
-  // Paginacion
-  htmlContent += `
-    <div class="pagination-container" style="grid-column: 1 / -1; margin-top: 30px; display: flex; gap: 15px; align-items: center; justify-content: center; width: 100%;">
-      <button class="btn" id="prevPage" style="width: auto; padding: 10px 20px;" ${currentPage === 1 ? "disabled" : ""}>Anterior</button>
-      <span style="font-weight: 600;">Pagina ${currentPage}</span>
-      <button class="btn" id="nextPage" style="width: auto; padding: 10px 20px;" ${!hasNextPage ? "disabled" : ""}>Siguiente</button>
-    </div>
-  `;
+  // Estado vacío si no hay resultados en la pestaña
+  if (!contentAdded) {
+    htmlContent += `
+      <div class="card-file-empty search-empty-state">
+        ${EMPTY_BOX_ICON}
+        <p class="title-file-dashboard">No se encontraron resultados</p>
+        <p class="info-file-dashboard">Prueba con otra palabra clave o cambia de filtro.</p>
+      </div>
+    `;
+  }
+
+  // Paginación moderna con total real de páginas
+  if (totalPages > 1 || currentPage > 1) {
+    htmlContent += `
+      <div class="search-pagination">
+        <button type="button" class="btn-page-nav" id="prevPage" ${currentPage === 1 ? "disabled" : ""}>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <span>Anterior</span>
+        </button>
+        <span class="search-page-indicator">Página ${currentPage} de ${totalPages}</span>
+        <button type="button" class="btn-page-nav" id="nextPage" ${!hasNextPage ? "disabled" : ""}>
+          <span>Siguiente</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    `;
+  }
 
   container.innerHTML = htmlContent;
 
-  setTimeout(() => {
-    // Evento de cambio de Pestaña
-    const tabButtons = document.querySelectorAll(".btn-tab-search");
-    tabButtons.forEach((btn) => {
-      btn.addEventListener("click", (e) => {
-        activeTab = e.target.getAttribute("data-tab");
-        // Vuelve a llamar la API pero usando la pagina independiente de esta pestaña
-        renderSearch(currentQuery);
-      });
+  // Eventos de clic en tarjetas de usuario para abrir modal de perfil
+  const userCards = container.querySelectorAll(".search-user-card");
+  userCards.forEach((card) => {
+    const abrirPerfil = () => {
+      const idx = Number(card.getAttribute("data-user-index"));
+      const usuario = users[idx];
+      if (usuario) {
+        mostrarPerfilUsuario(usuario);
+      }
+    };
+
+    card.addEventListener("click", abrirPerfil);
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        abrirPerfil();
+      }
     });
+  });
 
-    // Eventos de Paginacion
-    const prevButton = document.getElementById("prevPage");
-    const nextButton = document.getElementById("nextPage");
+  // Eventos de cambio de pestaña
+  const tabButtons = container.querySelectorAll(".btn-tab-search");
+  tabButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeTab = btn.getAttribute("data-tab");
+      renderSearch(currentQuery);
+    });
+  });
 
-    if (prevButton) {
-      prevButton.addEventListener("click", () => {
-        if (statePages[activeTab] > 1) {
-          statePages[activeTab]--;
-          renderSearch(currentQuery);
-        }
-      });
-    }
+  // Eventos de paginación
+  const prevButton = document.getElementById("prevPage");
+  const nextButton = document.getElementById("nextPage");
 
-    if (nextButton) {
-      nextButton.addEventListener("click", () => {
-        if (hasNextPage) {
-          statePages[activeTab]++;
-          renderSearch(currentQuery);
-        }
-      });
-    }
-  }, 0);
+  if (prevButton) {
+    prevButton.addEventListener("click", () => {
+      if (statePages[activeTab] > 1) {
+        statePages[activeTab]--;
+        renderSearch(currentQuery);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  }
+
+  if (nextButton) {
+    nextButton.addEventListener("click", () => {
+      if (hasNextPage) {
+        statePages[activeTab]++;
+        renderSearch(currentQuery);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  }
 }

@@ -1,7 +1,8 @@
 import { fetchDataWithToken } from "./peticionServer.js";
+import { crearBotonFavorito } from "./favoritesManager.js";
 
 export async function mostrarCard(id, type) {
-  const URL_SERVER = `http://192.168.0.112:3000`;
+  const URL_SERVER = `http://localhost:3000`;
   const modal = document.getElementById("modalCard");
   const contenido = document.getElementById("modalCardContent");
 
@@ -17,17 +18,39 @@ export async function mostrarCard(id, type) {
     const srcImage = URL_SERVER + data.file_path_image;
     const fecha = new Date(data.created_at_image);
     console.log("Datos para mostrar en el modal:", data, srcImage, fecha);
+    const favBtn = crearBotonFavorito(
+      {
+        id: data.id_image,
+        type: "image",
+        title: data.file_name_image,
+        thumb: data.file_path_thumbnail || data.file_path_image,
+        owner: data.owner_name,
+        date: data.created_at_image,
+      },
+      "fav-in-modal",
+    );
     contenido.innerHTML = `
-    <h2>${data.file_name_image}</h2>
-    
+    <div class="modal-post-header">
+        <div class="modal-post-author">
+            <img src="./assets/userDefault.png" alt="${data.owner_name}" class="modal-post-author-avatar">
+            <div class="modal-post-author-info">
+                <span class="modal-post-author-name">${data.owner_name}</span>
+                ${data.owner_email ? `<span class="modal-post-author-email">${data.owner_email}</span>` : ""}
+            </div>
+        </div>
+        ${favBtn}
+    </div>
+
     <div class="modal-image-container-16-9">
-        <img src="${srcImage}" alt="" class="modal-image-blur-bg" Aria-hidden="true">
+        <img src="${srcImage}" alt="" class="modal-image-blur-bg" aria-hidden="true">
         
         <img src="${srcImage}" alt="${data.file_name_image}" class="modal-image-foreground">
     </div>
     
-    <p>Autor: ${data.owner_name}.</p>
-    <p>Fecha de Publicación: ${fecha.toLocaleString()}.</p>`;
+    <div class="modal-post-footer">
+        <h2 class="modal-post-title">${data.file_name_image}</h2>
+        <p class="modal-post-meta">Fecha de Publicación: ${fecha.toLocaleString()}.</p>
+    </div>`;
     modal.style.display = "block";
   } else if (type == "video") {
     document.getElementById("loaderVideo" + data.id_video).style.display =
@@ -35,23 +58,44 @@ export async function mostrarCard(id, type) {
     const srcImage = URL_SERVER + data.file_path_video;
     const fecha = new Date(data.created_at_video);
     console.log("Datos para mostrar en el modal:", data, srcImage, fecha);
+    const favBtn = crearBotonFavorito(
+      {
+        id: data.id_video,
+        type: "video",
+        title: data.file_name_video,
+        thumb: data.thumbnail_path_video,
+        owner: data.owner_name,
+        date: data.created_at_video,
+      },
+      "fav-in-modal",
+    );
     contenido.innerHTML = `
-    <h2>${data.file_name_video}</h2>
+    <div class="modal-post-header">
+        <div class="modal-post-author">
+            <img src="./assets/userDefault.png" alt="${data.owner_name}" class="modal-post-author-avatar">
+            <div class="modal-post-author-info">
+                <span class="modal-post-author-name">${data.owner_name}</span>
+                ${data.owner_email ? `<span class="modal-post-author-email">${data.owner_email}</span>` : ""}
+            </div>
+        </div>
+        ${favBtn}
+    </div>
 
-    <div class="container-video-modal">
+    <div class="container-video-modal modal-video-wrapper">
         <video 
             id="video-dinamic"
             src="${srcImage}" 
             controls 
-            autoplay 
-            style="width:100%; max-height:400px;"
+            autoplay
         >
             Tu navegador no soporta video.
         </video>
     </div>
 
-    <p>Autor: ${data.owner_name}.</p>
-    <p>Fecha de Publicación: ${fecha.toLocaleString()}.</p>
+    <div class="modal-post-footer">
+        <h2 class="modal-post-title">${data.file_name_video}</h2>
+        <p class="modal-post-meta">Fecha de Publicación: ${fecha.toLocaleString()}.</p>
+    </div>
 `;
     // Capturamos el video que acabamos de inyectar en el HTML
     const video = document.getElementById("video-dinamic");
